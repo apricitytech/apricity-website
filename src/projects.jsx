@@ -97,6 +97,7 @@ export default function ProjectsPage() {
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeCategory);
 
+  // Split them exactly as before for the desktop layout
   const leftColumnProjects = filteredProjects.filter((_, idx) => idx % 2 === 0);
   const rightColumnProjects = filteredProjects.filter(
     (_, idx) => idx % 2 === 1,
@@ -203,9 +204,10 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        {/* STAGGERED TWO-COLUMN SHOWCASE */}
+        {/* PROJECT SHOWCASE */}
         <section className="projects-showcase section-shell" id="projects">
-          <div className="staggered-grid">
+          {/* 1. DESKTOP LAYOUT (2 Columns) */}
+          <div className="desktop-grid staggered-grid">
             {/* LEFT COLUMN */}
             <div className="staggered-col staggered-col-left">
               {leftColumnProjects.map((project) => (
@@ -232,6 +234,28 @@ export default function ProjectsPage() {
                 <ProjectCard key={project.id} project={project} />
               ))}
             </div>
+          </div>
+
+          {/* 2. MOBILE LAYOUT (Stacked in exact order) */}
+          <div className="mobile-grid">
+            {/* Intro first on mobile */}
+            <div className="right-col-intro">
+              <span className="right-col-eyebrow">CRAFTED FOR IMPACT</span>
+              <h3>
+                Engineered for scale, designed around{" "}
+                <span className="gradient-text">real people.</span>
+              </h3>
+              <p>
+                From fast, budget-friendly apps to test a new idea, to massive
+                secure platforms that run your entire business—we build
+                technology that delivers real, measurable results.
+              </p>
+            </div>
+
+            {/* Then all projects vertically */}
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
           </div>
         </section>
 
@@ -327,7 +351,7 @@ export default function ProjectsPage() {
   );
 }
 
-// Simplified Card - No clicks, no modals, no heavy details
+// Simplified Card
 function ProjectCard({ project }) {
   return (
     <article className="project-card">
@@ -355,7 +379,6 @@ function ProjectCard({ project }) {
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
 
-        {/* Simple tags */}
         <div className="project-tags-mini">
           {project.tags.map((tag) => (
             <span key={tag}>{tag}</span>
